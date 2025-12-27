@@ -11,6 +11,7 @@ import 'package:e_commercee_app/view/search_screen.dart';
 import 'package:e_commercee_app/widgets/product_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -62,18 +63,18 @@ class _HomeScreenState extends State<HomeScreen> {
           slivers: [
             SliverToBoxAdapter(
               child: Padding(
-                padding: const EdgeInsets.all(16.0),
+                padding: EdgeInsets.all(16.0.r),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
+                    Text(
                       'E-Shop',
                       style: TextStyle(
-                        fontSize: 28,
+                        fontSize: 28.sp,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-                    const SizedBox(height: 16),
+                    SizedBox(height: 16.h),
                     GestureDetector(
                       onTap: () {
                         Navigator.push(
@@ -84,24 +85,28 @@ class _HomeScreenState extends State<HomeScreen> {
                         );
                       },
                       child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 14,
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 16.w,
+                          vertical: 14.h,
                         ),
                         decoration: BoxDecoration(
                           color: Colors.grey[100],
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(12.r),
                           border: Border.all(color: Colors.grey[300]!),
                         ),
                         child: Row(
                           children: [
-                            Icon(Icons.search, color: Colors.grey[600]),
-                            const SizedBox(width: 12),
+                            Icon(
+                              Icons.search,
+                              color: Colors.grey[600],
+                              size: 20.sp,
+                            ),
+                            SizedBox(width: 12.w),
                             Text(
                               'Search products...',
                               style: TextStyle(
                                 color: Colors.grey[600],
-                                fontSize: 16,
+                                fontSize: 16.sp,
                               ),
                             ),
                           ],
@@ -118,7 +123,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 children: [
                   CarouselSlider(
                     options: CarouselOptions(
-                      height: 180,
+                      height: 180.h,
                       autoPlay: true,
                       autoPlayInterval: const Duration(seconds: 3),
                       autoPlayAnimationDuration: const Duration(
@@ -138,9 +143,9 @@ class _HomeScreenState extends State<HomeScreen> {
                         builder: (BuildContext context) {
                           return Container(
                             width: MediaQuery.of(context).size.width,
-                            margin: const EdgeInsets.symmetric(horizontal: 5.0),
+                            margin: EdgeInsets.symmetric(horizontal: 5.0.w),
                             decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(16),
+                              borderRadius: BorderRadius.circular(16.r),
                               boxShadow: [
                                 BoxShadow(
                                   color: Colors.black.withOpacity(0.2),
@@ -150,7 +155,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               ],
                             ),
                             child: ClipRRect(
-                              borderRadius: BorderRadius.circular(16),
+                              borderRadius: BorderRadius.circular(16.r),
                               child: Stack(
                                 fit: StackFit.expand,
                                 children: [
@@ -160,9 +165,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                     errorBuilder: (context, error, stackTrace) {
                                       return Container(
                                         color: Colors.grey[300],
-                                        child: const Icon(
+                                        child: Icon(
                                           Icons.image,
-                                          size: 60,
+                                          size: 60.sp,
                                           color: Colors.grey,
                                         ),
                                       );
@@ -181,27 +186,27 @@ class _HomeScreenState extends State<HomeScreen> {
                                     ),
                                   ),
                                   Positioned(
-                                    bottom: 20,
-                                    left: 20,
-                                    right: 20,
+                                    bottom: 20.h,
+                                    left: 20.w,
+                                    right: 20.w,
                                     child: Column(
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
                                       children: [
                                         Text(
                                           banner['title']!,
-                                          style: const TextStyle(
+                                          style: TextStyle(
                                             color: Colors.white,
-                                            fontSize: 24,
+                                            fontSize: 24.sp,
                                             fontWeight: FontWeight.bold,
                                           ),
                                         ),
-                                        const SizedBox(height: 4),
+                                        SizedBox(height: 4.h),
                                         Text(
                                           banner['subtitle']!,
-                                          style: const TextStyle(
+                                          style: TextStyle(
                                             color: Colors.white,
-                                            fontSize: 16,
+                                            fontSize: 16.sp,
                                           ),
                                         ),
                                       ],
@@ -215,16 +220,16 @@ class _HomeScreenState extends State<HomeScreen> {
                       );
                     }).toList(),
                   ),
-                  const SizedBox(height: 12),
+                  SizedBox(height: 12.h),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: _banners.asMap().entries.map((entry) {
                       return Container(
-                        width: _currentBannerIndex == entry.key ? 24 : 8,
-                        height: 8,
-                        margin: const EdgeInsets.symmetric(horizontal: 4),
+                        width: _currentBannerIndex == entry.key ? 24.w : 8.w,
+                        height: 8.h,
+                        margin: EdgeInsets.symmetric(horizontal: 4.w),
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(4),
+                          borderRadius: BorderRadius.circular(4.r),
                           color: _currentBannerIndex == entry.key
                               ? Theme.of(context).primaryColor
                               : Colors.grey[300],
@@ -238,18 +243,18 @@ class _HomeScreenState extends State<HomeScreen> {
 
             SliverToBoxAdapter(
               child: Padding(
-                padding: const EdgeInsets.all(16.0),
+                padding: EdgeInsets.all(16.0.r),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
+                    Text(
                       'Categories',
                       style: TextStyle(
-                        fontSize: 20,
+                        fontSize: 20.sp,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-                    const SizedBox(height: 12),
+                    SizedBox(height: 12.h),
                     BlocBuilder<ProductBloc, ProductState>(
                       builder: (context, state) {
                         if (state is ProductLoaded) {
@@ -257,7 +262,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             state.products,
                           );
                           return SizedBox(
-                            height: 100,
+                            height: 100.h,
                             child: ListView.builder(
                               scrollDirection: Axis.horizontal,
                               itemCount: categories.length,
@@ -274,14 +279,14 @@ class _HomeScreenState extends State<HomeScreen> {
                                     );
                                   },
                                   child: Container(
-                                    width: 100,
-                                    margin: const EdgeInsets.only(right: 12),
+                                    width: 100.w,
+                                    margin: EdgeInsets.only(right: 12.w),
                                     decoration: BoxDecoration(
                                       color: Colors.grey[100],
-                                      borderRadius: BorderRadius.circular(12),
+                                      borderRadius: BorderRadius.circular(12.r),
                                       border: Border.all(
                                         color: Colors.grey[300]!,
-                                        width: 2,
+                                        width: 2.h,
                                       ),
                                     ),
                                     child: Column(
@@ -290,17 +295,17 @@ class _HomeScreenState extends State<HomeScreen> {
                                       children: [
                                         Icon(
                                           _getCategoryIcon(category),
-                                          size: 32,
+                                          size: 32.sp,
                                           color: Colors.blue,
                                         ),
-                                        const SizedBox(height: 8),
+                                        SizedBox(height: 8.h),
                                         Text(
                                           _formatCategoryName(category),
                                           textAlign: TextAlign.center,
                                           maxLines: 2,
                                           overflow: TextOverflow.ellipsis,
                                           style: TextStyle(
-                                            fontSize: 12,
+                                            fontSize: 12.sp,
                                             fontWeight: FontWeight.w600,
                                             color: Colors.black,
                                           ),
@@ -323,14 +328,14 @@ class _HomeScreenState extends State<HomeScreen> {
 
             SliverToBoxAdapter(
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+                padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 16.h),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text(
+                    Text(
                       'All Products',
                       style: TextStyle(
-                        fontSize: 20,
+                        fontSize: 20.sp,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -367,18 +372,18 @@ class _HomeScreenState extends State<HomeScreen> {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          const Icon(
+                          Icon(
                             Icons.error_outline,
-                            size: 60,
+                            size: 60.sp,
                             color: Colors.red,
                           ),
-                          const SizedBox(height: 16),
+                          SizedBox(height: 16.h),
                           Text(
                             'Error: ${state.message}',
                             textAlign: TextAlign.center,
-                            style: const TextStyle(fontSize: 16),
+                            style: TextStyle(fontSize: 16.sp),
                           ),
-                          const SizedBox(height: 16),
+                          SizedBox(height: 16.h),
                           ElevatedButton(
                             onPressed: () {
                               context.read<ProductBloc>().add(LoadProducts());
@@ -400,14 +405,14 @@ class _HomeScreenState extends State<HomeScreen> {
                           children: [
                             Icon(
                               Icons.search_off,
-                              size: 60,
+                              size: 60.sp,
                               color: Colors.grey[400],
                             ),
-                            const SizedBox(height: 16),
+                            SizedBox(height: 16.h),
                             Text(
                               'No products found',
                               style: TextStyle(
-                                fontSize: 18,
+                                fontSize: 18.sp,
                                 color: Colors.grey[600],
                               ),
                             ),
@@ -422,7 +427,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       .toList();
 
                   return SliverPadding(
-                    padding: const EdgeInsets.all(16),
+                    padding: EdgeInsets.all(16.r),
                     sliver: SliverGrid(
                       gridDelegate:
                           const SliverGridDelegateWithFixedCrossAxisCount(
