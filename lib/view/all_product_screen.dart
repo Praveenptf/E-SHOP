@@ -4,6 +4,7 @@ import 'package:e_commercee_app/view/product_detail_screen.dart';
 import 'package:e_commercee_app/widgets/product_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AllProductsScreen extends StatefulWidget {
   const AllProductsScreen({super.key});
@@ -111,12 +112,12 @@ class _AllProductsScreenState extends State<AllProductsScreen> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Icon(Icons.error_outline, size: 60, color: Colors.red),
-                  const SizedBox(height: 16),
+                  Icon(Icons.error_outline, size: 60.sp, color: Colors.red),
+                  SizedBox(height: 16.h),
                   Text(
                     'Error: ${state.message}',
                     textAlign: TextAlign.center,
-                    style: const TextStyle(fontSize: 16),
+                    style: TextStyle(fontSize: 16.sp),
                   ),
                 ],
               ),
@@ -128,11 +129,11 @@ class _AllProductsScreenState extends State<AllProductsScreen> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Icons.search_off, size: 60, color: Colors.grey[400]),
-                  const SizedBox(height: 16),
+                  Icon(Icons.search_off, size: 60.sp, color: Colors.grey[400]),
+                  SizedBox(height: 16.h),
                   Text(
                     'No products found',
-                    style: TextStyle(fontSize: 18, color: Colors.grey[600]),
+                    style: TextStyle(fontSize: 18.sp, color: Colors.grey[600]),
                   ),
                 ],
               ),
@@ -147,7 +148,7 @@ class _AllProductsScreenState extends State<AllProductsScreen> {
               Expanded(
                 child: GridView.builder(
                   controller: _scrollController,
-                  padding: const EdgeInsets.all(16),
+                  padding: EdgeInsets.all(16.r),
                   physics: const AlwaysScrollableScrollPhysics(),
                   gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 2,
@@ -161,7 +162,7 @@ class _AllProductsScreenState extends State<AllProductsScreen> {
                     if (index == _displayedProducts.length) {
                       return Center(
                         child: Padding(
-                          padding: const EdgeInsets.all(16.0),
+                          padding: EdgeInsets.all(16.r),
                           child: _isLoadingMore
                               ? const CircularProgressIndicator()
                               : const SizedBox.shrink(),

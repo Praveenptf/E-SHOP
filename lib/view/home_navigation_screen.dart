@@ -7,6 +7,7 @@ import 'package:e_commercee_app/view/profile_screen.dart';
 import 'package:e_commercee_app/view/wishlist_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class HomeNavigationScreen extends StatefulWidget {
   final int initialIndex;
@@ -56,8 +57,8 @@ class _HomeNavigationScreenState extends State<HomeNavigationScreen> {
             type: BottomNavigationBarType.fixed,
             selectedItemColor: Theme.of(context).primaryColor,
             unselectedItemColor: Colors.grey,
-            selectedFontSize: 12,
-            unselectedFontSize: 12,
+            selectedFontSize: 12.sp,
+            unselectedFontSize: 12.sp,
             items: [
               const BottomNavigationBarItem(
                 icon: Icon(Icons.home),
@@ -73,20 +74,20 @@ class _HomeNavigationScreenState extends State<HomeNavigationScreen> {
                         right: -6,
                         top: -6,
                         child: Container(
-                          padding: const EdgeInsets.all(4),
+                          padding: EdgeInsets.all(4.r),
                           decoration: const BoxDecoration(
                             color: Colors.red,
                             shape: BoxShape.circle,
                           ),
-                          constraints: const BoxConstraints(
-                            minWidth: 16,
-                            minHeight: 16,
+                          constraints: BoxConstraints(
+                            minWidth: 16.w,
+                            minHeight: 16.h,
                           ),
                           child: Text(
                             '$cartItemCount',
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: Colors.white,
-                              fontSize: 10,
+                              fontSize: 10.sp,
                               fontWeight: FontWeight.bold,
                             ),
                             textAlign: TextAlign.center,

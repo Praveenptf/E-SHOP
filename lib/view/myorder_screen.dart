@@ -4,6 +4,7 @@ import 'package:e_commercee_app/bloc/order/order_bloc.dart';
 import 'package:e_commercee_app/bloc/order/order_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
 
 class MyOrdersScreen extends StatelessWidget {
@@ -25,12 +26,8 @@ class MyOrdersScreen extends StatelessWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Icon(
-                      Icons.error_outline,
-                      size: 60,
-                      color: Colors.red,
-                    ),
-                    const SizedBox(height: 16),
+                    Icon(Icons.error_outline, size: 60.sp, color: Colors.red),
+                    SizedBox(height: 16.h),
                     Text('Error: ${state.message}'),
                   ],
                 ),
@@ -45,18 +42,24 @@ class MyOrdersScreen extends StatelessWidget {
                     children: [
                       Icon(
                         Icons.shopping_bag_outlined,
-                        size: 100,
+                        size: 100.sp,
                         color: Colors.grey[300],
                       ),
-                      const SizedBox(height: 16),
+                      SizedBox(height: 16.h),
                       Text(
                         'No orders yet',
-                        style: TextStyle(fontSize: 20, color: Colors.grey[600]),
+                        style: TextStyle(
+                          fontSize: 20.sp,
+                          color: Colors.grey[600],
+                        ),
                       ),
-                      const SizedBox(height: 8),
+                      SizedBox(height: 8.h),
                       Text(
                         'Start shopping to see your orders here',
-                        style: TextStyle(fontSize: 14, color: Colors.grey[500]),
+                        style: TextStyle(
+                          fontSize: 14.sp,
+                          color: Colors.grey[500],
+                        ),
                       ),
                     ],
                   ),
@@ -64,13 +67,13 @@ class MyOrdersScreen extends StatelessWidget {
               }
 
               return ListView.builder(
-                padding: const EdgeInsets.all(16),
+                padding: EdgeInsets.all(16.r),
                 itemCount: state.orders.length,
                 itemBuilder: (context, index) {
                   final order = state.orders[index];
                   return Card(
                     color: Colors.white,
-                    margin: const EdgeInsets.only(bottom: 16),
+                    margin: EdgeInsets.only(bottom: 16.h),
                     child: ExpansionTile(
                       leading: CircleAvatar(
                         backgroundColor: _getStatusColor(order.status),
@@ -86,32 +89,32 @@ class MyOrdersScreen extends StatelessWidget {
                       subtitle: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const SizedBox(height: 4),
+                          SizedBox(height: 4.h),
                           Text(
                             DateFormat(
                               'MMM dd, yyyy - hh:mm a',
                             ).format(order.createdAt),
                             style: TextStyle(
-                              fontSize: 12,
+                              fontSize: 12.sp,
                               color: Colors.grey[600],
                             ),
                           ),
-                          const SizedBox(height: 4),
+                          SizedBox(height: 4.h),
                           Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 8,
-                              vertical: 2,
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 8.w,
+                              vertical: 2.h,
                             ),
                             decoration: BoxDecoration(
                               color: _getStatusColor(
                                 order.status,
                               ).withOpacity(0.2),
-                              borderRadius: BorderRadius.circular(12),
+                              borderRadius: BorderRadius.circular(12.r),
                             ),
                             child: Text(
                               order.status.toUpperCase(),
                               style: TextStyle(
-                                fontSize: 10,
+                                fontSize: 10.sp,
                                 fontWeight: FontWeight.bold,
                                 color: _getStatusColor(order.status),
                               ),
@@ -121,84 +124,86 @@ class MyOrdersScreen extends StatelessWidget {
                       ),
                       trailing: Text(
                         '\$${order.totalAmount.toStringAsFixed(2)}',
-                        style: const TextStyle(
-                          fontSize: 18,
+                        style: TextStyle(
+                          fontSize: 18.sp,
                           fontWeight: FontWeight.bold,
                           color: Colors.green,
                         ),
                       ),
                       children: [
-                        const Divider(height: 1),
+                        Divider(height: 1.w),
                         Padding(
-                          padding: const EdgeInsets.all(16),
+                          padding: EdgeInsets.all(16.r),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               if (order.shippingAddress != null) ...[
                                 Row(
                                   children: [
-                                    const Icon(
+                                    Icon(
                                       Icons.location_on,
-                                      size: 16,
+                                      size: 16.sp,
                                       color: Colors.grey,
                                     ),
-                                    const SizedBox(width: 8),
+                                    SizedBox(width: 8.w),
                                     Expanded(
                                       child: Text(
                                         order.shippingAddress!,
                                         style: TextStyle(
-                                          fontSize: 14,
+                                          fontSize: 14.sp,
                                           color: Colors.grey[700],
                                         ),
                                       ),
                                     ),
                                   ],
                                 ),
-                                const SizedBox(height: 8),
+                                SizedBox(height: 8.h),
                               ],
                               if (order.phoneNumber != null) ...[
                                 Row(
                                   children: [
-                                    const Icon(
+                                    Icon(
                                       Icons.phone,
-                                      size: 16,
+                                      size: 16.sp,
                                       color: Colors.grey,
                                     ),
-                                    const SizedBox(width: 8),
+                                    SizedBox(width: 8.w),
                                     Text(
                                       order.phoneNumber!,
                                       style: TextStyle(
-                                        fontSize: 14,
+                                        fontSize: 14.sp,
                                         color: Colors.grey[700],
                                       ),
                                     ),
                                   ],
                                 ),
-                                const SizedBox(height: 16),
+                                SizedBox(height: 16.h),
                               ],
-                              const Text(
+                              Text(
                                 'Items:',
                                 style: TextStyle(
-                                  fontSize: 16,
+                                  fontSize: 16.sp,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
-                              const SizedBox(height: 8),
+                              SizedBox(height: 8.h),
                               ...order.items.map((item) {
                                 return Padding(
-                                  padding: const EdgeInsets.only(bottom: 8),
+                                  padding: EdgeInsets.only(bottom: 8.h),
                                   child: Row(
                                     children: [
                                       ClipRRect(
-                                        borderRadius: BorderRadius.circular(8),
+                                        borderRadius: BorderRadius.circular(
+                                          8.r,
+                                        ),
                                         child: Image.network(
                                           item.product.image,
-                                          width: 50,
-                                          height: 50,
+                                          width: 50.w,
+                                          height: 50.h,
                                           fit: BoxFit.cover,
                                         ),
                                       ),
-                                      const SizedBox(width: 12),
+                                      SizedBox(width: 12.w),
                                       Expanded(
                                         child: Column(
                                           crossAxisAlignment:
@@ -208,15 +213,15 @@ class MyOrdersScreen extends StatelessWidget {
                                               item.product.title,
                                               maxLines: 1,
                                               overflow: TextOverflow.ellipsis,
-                                              style: const TextStyle(
-                                                fontSize: 14,
+                                              style: TextStyle(
+                                                fontSize: 14.sp,
                                                 fontWeight: FontWeight.w500,
                                               ),
                                             ),
                                             Text(
                                               'Qty: ${item.quantity}',
                                               style: TextStyle(
-                                                fontSize: 12,
+                                                fontSize: 12.sp,
                                                 color: Colors.grey[600],
                                               ),
                                             ),
@@ -225,8 +230,8 @@ class MyOrdersScreen extends StatelessWidget {
                                       ),
                                       Text(
                                         '\$${item.totalPrice.toStringAsFixed(2)}',
-                                        style: const TextStyle(
-                                          fontSize: 14,
+                                        style: TextStyle(
+                                          fontSize: 14.sp,
                                           fontWeight: FontWeight.bold,
                                         ),
                                       ),

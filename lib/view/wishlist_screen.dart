@@ -7,6 +7,7 @@ import 'package:e_commercee_app/view/all_product_screen.dart';
 import 'package:e_commercee_app/view/product_detail_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class WishlistScreen extends StatelessWidget {
   const WishlistScreen({super.key});
@@ -70,8 +71,8 @@ class WishlistScreen extends StatelessWidget {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Icon(Icons.error_outline, size: 60, color: Colors.red),
-                  const SizedBox(height: 16),
+                  Icon(Icons.error_outline, size: 60.sp, color: Colors.red),
+                  SizedBox(height: 16.h),
                   Text('Error: ${state.message}'),
                 ],
               ),
@@ -86,29 +87,35 @@ class WishlistScreen extends StatelessWidget {
                   children: [
                     Icon(
                       Icons.favorite_border,
-                      size: 100,
+                      size: 100.sp,
                       color: Colors.grey[300],
                     ),
-                    const SizedBox(height: 16),
+                    SizedBox(height: 16.h),
                     Text(
                       'Your wishlist is empty',
-                      style: TextStyle(fontSize: 20, color: Colors.grey[600]),
+                      style: TextStyle(
+                        fontSize: 20.sp,
+                        color: Colors.grey[600],
+                      ),
                     ),
-                    const SizedBox(height: 8),
+                    SizedBox(height: 8.h),
                     Text(
                       'Add products you love',
-                      style: TextStyle(fontSize: 14, color: Colors.grey[500]),
+                      style: TextStyle(
+                        fontSize: 14.sp,
+                        color: Colors.grey[500],
+                      ),
                     ),
-                    const SizedBox(height: 24),
+                    SizedBox(height: 24.h),
                     ElevatedButton(
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.grey,
-                        padding: const EdgeInsets.symmetric(
-                          vertical: 16,
-                          horizontal: 16,
+                        padding: EdgeInsets.symmetric(
+                          vertical: 16.h,
+                          horizontal: 16.w,
                         ),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(12.r),
                         ),
                       ),
                       onPressed: () => Navigator.push(
@@ -128,7 +135,7 @@ class WishlistScreen extends StatelessWidget {
             }
 
             return GridView.builder(
-              padding: const EdgeInsets.all(16),
+              padding: EdgeInsets.all(16.r),
               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 2,
                 childAspectRatio: 0.6,
@@ -157,29 +164,32 @@ class WishlistScreen extends StatelessWidget {
                         Stack(
                           children: [
                             Container(
-                              height: 150,
+                              height: 150.h,
                               width: double.infinity,
                               color: Colors.grey[100],
                               child: Image.network(
                                 product.image,
                                 fit: BoxFit.contain,
                                 errorBuilder: (context, error, stackTrace) {
-                                  return const Center(
-                                    child: Icon(Icons.broken_image, size: 40),
+                                  return Center(
+                                    child: Icon(
+                                      Icons.broken_image,
+                                      size: 40.sp,
+                                    ),
                                   );
                                 },
                               ),
                             ),
                             Positioned(
-                              top: 8,
-                              right: 8,
+                              top: 8.h,
+                              right: 8.w,
                               child: CircleAvatar(
                                 backgroundColor: Colors.white,
                                 child: IconButton(
-                                  icon: const Icon(
+                                  icon: Icon(
                                     Icons.favorite,
                                     color: Colors.red,
-                                    size: 20,
+                                    size: 20.sp,
                                   ),
                                   onPressed: () {
                                     context.read<WishlistBloc>().add(
@@ -199,7 +209,7 @@ class WishlistScreen extends StatelessWidget {
                         ),
                         Expanded(
                           child: Padding(
-                            padding: const EdgeInsets.all(8.0),
+                            padding: EdgeInsets.all(8.0.r),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
@@ -207,16 +217,16 @@ class WishlistScreen extends StatelessWidget {
                                   product.title,
                                   maxLines: 2,
                                   overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(
-                                    fontSize: 14,
+                                  style: TextStyle(
+                                    fontSize: 14.sp,
                                     fontWeight: FontWeight.w600,
                                   ),
                                 ),
-                                const SizedBox(height: 4),
+                                SizedBox(height: 4.h),
                                 Text(
                                   '\$${product.price.toStringAsFixed(2)}',
-                                  style: const TextStyle(
-                                    fontSize: 16,
+                                  style: TextStyle(
+                                    fontSize: 16.sp,
                                     fontWeight: FontWeight.bold,
                                     color: Colors.green,
                                   ),
@@ -238,9 +248,9 @@ class WishlistScreen extends StatelessWidget {
                                         ),
                                       );
                                     },
-                                    icon: const Icon(
+                                    icon: Icon(
                                       Icons.shopping_cart,
-                                      size: 18,
+                                      size: 18.sp,
                                       color: Colors.white,
                                     ),
                                     label: const Text(
@@ -249,8 +259,8 @@ class WishlistScreen extends StatelessWidget {
                                     ),
                                     style: ElevatedButton.styleFrom(
                                       backgroundColor: Colors.orange,
-                                      padding: const EdgeInsets.symmetric(
-                                        vertical: 8,
+                                      padding: EdgeInsets.symmetric(
+                                        vertical: 8.h,
                                       ),
                                     ),
                                   ),

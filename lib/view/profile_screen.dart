@@ -6,6 +6,7 @@ import 'package:e_commercee_app/bloc/auth/auth_state.dart';
 import 'package:e_commercee_app/view/edit_profile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -23,7 +24,7 @@ class ProfileScreen extends StatelessWidget {
                 children: [
                   Container(
                     width: double.infinity,
-                    padding: const EdgeInsets.all(24),
+                    padding: EdgeInsets.all(24.r),
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
                         colors: [Colors.grey, Colors.grey.withOpacity(0.7)],
@@ -35,31 +36,31 @@ class ProfileScreen extends StatelessWidget {
                       child: Column(
                         children: [
                           CircleAvatar(
-                            radius: 50,
+                            radius: 50.r,
                             backgroundColor: Colors.white,
                             child: Text(
                               user.name[0].toUpperCase(),
                               style: TextStyle(
-                                fontSize: 40,
+                                fontSize: 40.sp,
                                 fontWeight: FontWeight.bold,
                                 color: Theme.of(context).primaryColor,
                               ),
                             ),
                           ),
-                          const SizedBox(height: 16),
+                          SizedBox(height: 16.h),
                           Text(
                             user.name,
-                            style: const TextStyle(
-                              fontSize: 24,
+                            style: TextStyle(
+                              fontSize: 24.sp,
                               fontWeight: FontWeight.bold,
                               color: Colors.white,
                             ),
                           ),
-                          const SizedBox(height: 4),
+                          SizedBox(height: 4.h),
                           Text(
                             user.email,
-                            style: const TextStyle(
-                              fontSize: 18,
+                            style: TextStyle(
+                              fontSize: 18.sp,
                               color: Colors.white70,
                             ),
                           ),
@@ -67,9 +68,9 @@ class ProfileScreen extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const SizedBox(height: 16),
+                  SizedBox(height: 16.h),
                   Padding(
-                    padding: const EdgeInsets.all(16),
+                    padding: EdgeInsets.all(16.r),
                     child: Column(
                       children: [
                         _buildInfoCard(
@@ -77,13 +78,13 @@ class ProfileScreen extends StatelessWidget {
                           title: 'Phone',
                           value: user.phone ?? 'Not provided',
                         ),
-                        const SizedBox(height: 12),
+                        SizedBox(height: 12.h),
                         _buildInfoCard(
                           icon: Icons.location_on,
                           title: 'Address',
                           value: user.address ?? 'Not provided',
                         ),
-                        const SizedBox(height: 24),
+                        SizedBox(height: 24.h),
                         _buildMenuButton(
                           context: context,
                           icon: Icons.edit,
@@ -97,7 +98,7 @@ class ProfileScreen extends StatelessWidget {
                             );
                           },
                         ),
-                        const SizedBox(height: 12),
+                        SizedBox(height: 12.h),
                         _buildMenuButton(
                           context: context,
                           icon: Icons.logout,
@@ -155,29 +156,26 @@ class ProfileScreen extends StatelessWidget {
   }) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(16),
+      padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
         color: Colors.grey[100],
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(12.r),
       ),
       child: Row(
         children: [
           Icon(icon, color: Colors.grey[700]),
-          const SizedBox(width: 16),
+          SizedBox(width: 16.w),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
                 title,
-                style: TextStyle(fontSize: 12, color: Colors.grey[600]),
+                style: TextStyle(fontSize: 12.sp, color: Colors.grey[600]),
               ),
-              const SizedBox(height: 4),
+              SizedBox(height: 4.h),
               Text(
                 value,
-                style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                ),
+                style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w600),
               ),
             ],
           ),
@@ -197,10 +195,10 @@ class ProfileScreen extends StatelessWidget {
       onTap: onTap,
       child: Container(
         width: double.infinity,
-        padding: const EdgeInsets.all(16),
+        padding: EdgeInsets.all(16.r),
         decoration: BoxDecoration(
           border: Border.all(color: Colors.grey[300]!),
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(12.r),
         ),
         child: Row(
           children: [
@@ -210,17 +208,17 @@ class ProfileScreen extends StatelessWidget {
                   ? Colors.red
                   : Theme.of(context).primaryColor,
             ),
-            const SizedBox(width: 16),
+            SizedBox(width: 16.w),
             Text(
               title,
               style: TextStyle(
-                fontSize: 16,
+                fontSize: 16.sp,
                 fontWeight: FontWeight.w600,
                 color: isDestructive ? Colors.red : Colors.black,
               ),
             ),
             const Spacer(),
-            Icon(Icons.arrow_forward_ios, size: 16, color: Colors.grey[400]),
+            Icon(Icons.arrow_forward_ios, size: 16.sp, color: Colors.grey[400]),
           ],
         ),
       ),
